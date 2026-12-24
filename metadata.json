@@ -1,0 +1,6 @@
+{
+  "name": "Shinobi Chronicles RPG",
+  "description": "Gioco di ruolo tattico ispirato a D&D e Dofus con creazione ninja, villaggi, alberi delle tecniche e arena isometrica 20x14.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

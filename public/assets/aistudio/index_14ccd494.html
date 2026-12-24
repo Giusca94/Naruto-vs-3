@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shinobi Chronicles RPG</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="debug-error-box" style="display:none; background:#7f1d1d; color:#fef08a; padding:12px; font-family:monospace; font-size:13px; border:2px solid #facc15; margin:10px; border-radius:8px; z-index:99999; position:relative;"></div>
+  <script>
+    window.onerror = function(msg, url, line, col) {
+      const box = document.getElementById('debug-error-box');
+      const file = (url || '').split('/').pop();
+      box.style.display = 'block';
+      box.innerHTML += '❌ <b>ERRORE JS:</b> ' + msg + ' — File: <b>' + file + '</b> (Riga ' + line + ')<br>';
+    };
+  </script>
+
+
+  <div id="create-screen" class="container">
+    <h1>🥷 Shinobi Chronicles RPG</h1>
+    <div class="game-layout">
+
+      <div class="left-hero-col">
+        <div class="char-full-portrait" style="height:420px; position:relative;">
+          <div class="paper-doll" style="position:relative; width:100%; height:100%;">
+            <img src="Img/Stile A.png" alt="Stile" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:top center; z-index:1;">
+            <img src="Img/Acconciatura A.png" alt="Capelli" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:top center; z-index:2;">
+            <img src="Img/Copricapo Foglia.png" alt="Coprifronte" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:top center; z-index:3;">
+          </div>
+        </div>
+
+        <div class="bars-box" style="margin-top:0;">
+          <div class="grid-2" style="gap:8px; margin-bottom:6px;">
+            <div>
+              <label style="font-size:0.8rem; color:#fde047;">Acconciatura:</label>
+              <select id="hair-style" onchange="updateLookPreview()" style="margin-bottom:0; padding:5px;">
+                <option value="Acconciatura A" selected>Acconciatura A</option>
+                <option value="Acconciatura B">Acconciatura B</option>
+                <option value="Acconciatura C">Acconciatura C</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.8rem; color:#fde047;">Abito Base:</label>
+              <select id="outfit-style" onchange="updateLookPreview()" style="margin-bottom:0; padding:5px;">
+                <option value="Stile A" selected>Stile A</option>
+                <option value="Stile B">Stile B</option>
+                <option value="Stile C">Stile C</option>
+                <option value="Stile D">Stile D</option>
+                <option value="Stile E">Stile E</option>
+                <option value="Stile F">Stile F</option>
+                <option value="Stile G">Stile G</option>
+                <option value="Stile H">Stile H</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:10px;">
+            <input type="hidden" id="hair-color-mode" value="original">
+            <span style="font-size:0.8rem; color:#fde047; font-weight:bold;">Colore Capelli:</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <input type="color" id="hair-color" value="#c92a2a" oninput="enableCustomHairColor()" onchange="enableCustomHairColor()" style="width:38px; height:28px; padding:1px; margin:0; cursor:pointer;">
+              <button type="button" class="secondary" onclick="resetHairColor()" style="padding:4px 8px; font-size:0.78rem;">Originale</button>
+            </div>
+          </div>
+
+          <label style="font-size:0.82rem; color:#fde047;">🥷 Nome del Ninja:</label>
+          <input type="text" id="ninja-name" placeholder="Es. Naruto, Sasuke, Sakura..." style="margin-bottom:8px; padding:7px;">
+
+          <label style="font-size:0.82rem; color:#fde047;">🏯 Villaggio Ninja:</label>
+          <select id="ninja-village" onchange="updateClanOptions()" style="margin-bottom:8px; padding:7px;">
+            <option value="Foglia (Konoha)" selected>Foglia (Konoha)</option>
+            <option value="Sabbia (Suna)">Sabbia (Suna)</option>
+            <option value="Nebbia (Kiri)">Nebbia (Kiri)</option>
+            <option value="Nuvola (Kumo)">Nuvola (Kumo)</option>
+            <option value="Roccia (Iwa)">Roccia (Iwa)</option>
+            <option value="Pioggia (Ame)">Pioggia (Ame)</option>
+            <option value="Suono (Oto)">Suono (Oto)</option>
+            <option value="Cascata (Taki)">Cascata (Taki)</option>
+            <option value="Erba (Kusa)">Erba (Kusa)</option>
+          </select>
+
+          <label style="font-size:0.82rem; color:#fde047;">🧬 Clan / Stirpe:</label>
+          <select id="ninja-clan" onchange="applyClanElementLock(); updateCreateStatsDisplay()" style="margin-bottom:6px; padding:7px;"></select>
+
+          <label style="font-size:0.82rem; color:#fde047;">✨ Natura del Chakra (Elemento Base):</label>
+          <select id="ninja-element" onchange="updateCreateStatsDisplay()" style="margin-bottom:8px; padding:7px;">
+            <option value="Fuoco">Fuoco (Katon)</option>
+            <option value="Acqua">Acqua (Suiton)</option>
+            <option value="Vento">Vento (Fūton)</option>
+            <option value="Terra">Terra (Doton)</option>
+            <option value="Fulmine">Fulmine (Raiton)</option>
+          </select>
+
+          <button type="button" id="btn-confirm-clan" onclick="toggleClanLock()" style="width:100%; padding:9px; font-size:0.9rem; background:linear-gradient(180deg, #15803d 0%, #14532d 100%); border-color:#052e16;">
+            ✅ Conferma Stirpe & Sblocca Punti
+          </button>
+          <p id="clan-lock-status" style="font-size:0.78rem; color:#e5e7eb; margin:6px 0 0; line-height:1.35;">
+            1️⃣ Scegli Villaggio e Clan, poi conferma per applicare i bonus stirpe e sbloccare i punti.
+          </p>
+        </div>
+      </div>
+
+      <div class="right-main-col">
+        <div class="card">
+          <h3>📊 Caratteristiche Iniziali — Punti disponibili: <span id="points-left">10</span></h3>
+
+          <div class="stat-row">
+            <div style="padding-right:8px;">
+              <span>🛡️ <strong>Costituzione</strong>: <span id="create-cos">5</span></span>
+              <small style="display:block; color:#5c452d; margin-top:2px;">Determina i <strong>Punti Vita massimi (HP)</strong>, la resistenza fisica e il <strong>peso massimo trasportabile</strong> nello zaino.</small>
+            </div>
+            <div style="white-space:nowrap;">
+              <button type="button" class="secondary" onclick="adjustCreateStat('cos', -1)">-1</button>
+              <button type="button" class="secondary" onclick="adjustCreateStat('cos', 1)">+1</button>
+            </div>
+          </div>
+
+          <div class="stat-row">
+            <div style="padding-right:8px;">
+              <span>🧠 <strong>Mente</strong>: <span id="create-mnd">5</span></span>
+              <small style="display:block; color:#5c452d; margin-top:2px;">Determina il <strong>Chakra massimo</strong>, potenzia le <strong>Arti Mediche</strong> e aumenta la <strong>Difesa Genjutsu</strong>.</small>
+            </div>
+            <div style="white-space:nowrap;">
+              <button type="button" class="secondary" onclick="adjustCreateStat('mnd', -1)">-1</button>
+              <button type="button" class="secondary" onclick="adjustCreateStat('mnd', 1)">+1</button>
+            </div>
+          </div>
+
+          <div class="stat-row">
+            <div style="padding-right:8px;">
+              <span>🥾 <strong>Agilità</strong>: <span id="create-agi">5</span></span>
+              <small style="display:block; color:#5c452d; margin-top:2px;">Aumenta i <strong>metri di movimento</strong> nell'arena, i riflessi di schivata e la <strong>Difesa Taijutsu e Ninjutsu</strong>.</small>
+            </div>
+            <div style="white-space:nowrap;">
+              <button type="button" class="secondary" onclick="adjustCreateStat('agi', -1)">-1</button>
+              <button type="button" class="secondary" onclick="adjustCreateStat('agi', 1)">+1</button>
+            </div>
+          </div>
+
+          <div class="stat-row">
+            <div style="padding-right:8px;">
+              <span>💪 <strong>Taijutsu</strong>: <span id="create-tai">5</span></span>
+              <small style="display:block; color:#5c452d; margin-top:2px;">Aumenta la precisione (<strong>Tiro per Colpire</strong>) e i <strong>danni delle arti marziali e delle armi ninja</strong>.</small>
+            </div>
+            <div style="white-space:nowrap;">
+              <button type="button" class="secondary" onclick="adjustCreateStat('tai', -1)">-1</button>
+              <button type="button" class="secondary" onclick="adjustCreateStat('tai', 1)">+1</button>
+            </div>
+          </div>
+
+          <div class="stat-row">
+            <div style="padding-right:8px;">
+              <span>🔮 <strong>Ninjutsu</strong>: <span id="create-nin">5</span></span>
+              <small style="display:block; color:#5c452d; margin-top:2px;">Aumenta la precisione e la <strong>potenza delle tecniche elementali</strong> (Fuoco, Acqua, Vento, Terra, Fulmine) e di Clan.</small>
+            </div>
+            <div style="white-space:nowrap;">
+              <button type="button" class="secondary" onclick="adjustCreateStat('nin', -1)">-1</button>
+              <button type="button" class="secondary" onclick="adjustCreateStat('nin', 1)">+1</button>
+            </div>
+          </div>
+
+          <div class="stat-row">
+            <div style="padding-right:8px;">
+              <span>👁️ <strong>Genjutsu</strong>: <span id="create-gen">5</span></span>
+              <small style="display:block; color:#5c452d; margin-top:2px;">Aumenta l'efficacia delle <strong>tecniche illusorie e di controllo</strong> e aiuta a spezzare le illusioni nemiche.</small>
+            </div>
+            <div style="white-space:nowrap;">
+              <button type="button" class="secondary" onclick="adjustCreateStat('gen', -1)">-1</button>
+              <button type="button" class="secondary" onclick="adjustCreateStat('gen', 1)">+1</button>
+            </div>
+          </div>
+
+          <button type="button" onclick="startGame()" style="width:100%; margin-top:16px; padding:12px; font-size:1.1rem;">
+            🔥 Inizia l'Avventura Ninja
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="game-screen" class="container hidden">
+    <div class="game-layout">
+
+      <div class="left-hero-col">
+        <div id="ninja-portrait" class="char-full-portrait" style="height:340px;"></div>
+
+        <div class="bars-box">
+          <div style="text-align:center; margin-bottom:6px; border-bottom:1px solid rgba(255,255,255,0.15); padding-bottom:5px;">
+            <strong id="hud-name" style="color:#fde047; font-size:1.05rem;">Ninja</strong><br>
+            <small id="hud-rank" style="color:#e5e7eb;">Genin • Livello 1/20</small><br>
+            <div id="hud-village" style="margin-top:3px; font-size:0.82rem; color:#cbd5e1; display:flex; align-items:center; justify-content:center; gap:5px;">Foglia</div>
+            <div id="hud-clan" style="margin-top:3px; font-size:0.82rem; color:#cbd5e1; display:flex; align-items:center; justify-content:center; gap:5px;">Nessun Clan</div>
+            <div id="hud-element" style="margin-top:3px; font-size:0.82rem; color:#fde047; display:flex; align-items:center; justify-content:center; gap:5px;"></div>
+          </div>
+
+          <div class="stat-bar-row">
+            <div class="stat-bar-header"><span>❤️ Vita (HP)</span><span id="orb-hp-text">100/100</span></div>
+            <div class="bar-track"><div id="bar-hp-fill" class="bar-fill-hp"></div></div>
+          </div>
+
+          <div class="stat-bar-row">
+            <div class="stat-bar-header"><span>🔵 Chakra</span><span id="orb-chakra-text">100/100</span></div>
+            <div class="bar-track"><div id="bar-chakra-fill" class="bar-fill-chakra"></div></div>
+          </div>
+
+          <div class="stat-bar-row">
+            <div class="stat-bar-header"><span>⭐ Esperienza</span><span id="orb-exp-text">0 / 100</span></div>
+            <div class="bar-track"><div id="bar-exp-fill" class="bar-fill-exp"></div></div>
+          </div>
+
+          <div style="font-size:0.8rem; color:#e5e7eb; margin-top:6px; line-height:1.45;">
+            💰 Ryo: <strong id="hud-ryo" style="color:#fde047;">100</strong> &nbsp;|&nbsp; 🎒 Peso: <strong id="hud-weight">0 / 25 kg</strong><br>
+            ⚔️ <span id="hud-equip" style="font-size:0.75rem;">Abiti Civili | Kunai</span>
+          </div>
+        </div>
+
+        <button type="button" id="btn-open-training" onclick="openVillageBuilding('training')" style="width:100%; margin-bottom:6px; background:linear-gradient(180deg, #b45309 0%, #78350f 100%);">
+          ✨ Allenamento (Punti: <span id="free-points-badge">0</span>)
+        </button>
+
+        <button type="button" onclick="openVillageBuilding('settings')" class="secondary" style="width:100%; font-size:0.82rem; padding:6px;">
+          ⚙️ Impostazioni & Salvataggio
+        </button>
+      </div>
+
+      <div class="right-main-col">
+
+        <div id="village-map-view" class="card" style="padding:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+            <h3 style="margin:0;">🗺️ Mappa di <span id="map-village-title">Foglia (Konoha)</span></h3>
+            <small style="color:#5c452d;">Clicca su un edificio per entrare</small>
+          </div>
+
+          <div id="village-map-canvas" style="position:relative; width:100%; aspect-ratio:16/9; border-radius:10px; overflow:hidden; border:3px solid #5c4028; background:#1c1917;">
+            <img id="village-map-img" src="Img/villaggio_konoha.png" onerror="this.src='Img/villaggio_konoha.png'" alt="Mappa Villaggio" style="width:100%; height:100%; object-fit:cover; display:block;">
+
+            <button type="button" onclick="openVillageBuilding('academy')" style="position:absolute; top:39%; left:14%; transform:translate(-50%,-50%); background:rgba(24,20,16,0.92); color:#fde047; border:2px solid #eab308; padding:6px 11px; border-radius:8px; font-size:0.84rem; box-shadow:0 4px 10px rgba(0,0,0,0.7); z-index:5;">
+              🏫 Accademia Ninja
+            </button>
+
+            <button type="button" onclick="restAtVillage()" style="position:absolute; top:66%; left:34%; transform:translate(-50%,-50%); background:rgba(127,29,29,0.94); color:#fef08a; border:2px solid #f87171; padding:6px 11px; border-radius:8px; font-size:0.84rem; box-shadow:0 4px 10px rgba(0,0,0,0.7); z-index:5;">
+              🍜 Chiosco del Ramen
+            </button>
+
+            <button type="button" onclick="openVillageBuilding('armory')" style="position:absolute; top:67%; left:62%; transform:translate(-50%,-50%); background:rgba(24,20,16,0.92); color:#fde047; border:2px solid #eab308; padding:6px 11px; border-radius:8px; font-size:0.84rem; box-shadow:0 4px 10px rgba(0,0,0,0.7); z-index:5;">
+              🗡️ Armeria & Sartoria
+            </button>
+
+            <button type="button" onclick="openVillageBuilding('missions')" style="position:absolute; top:37%; left:76%; transform:translate(-50%,-50%); background:rgba(20,83,45,0.94); color:#fde047; border:2px solid #4ade80; padding:6px 12px; border-radius:8px; font-size:0.86rem; box-shadow:0 4px 10px rgba(0,0,0,0.7); z-index:5;">
+              🚪 Cancelli del Villaggio (Missioni)
+            </button>
+
+            <button type="button" onclick="openVillageBuilding('inventory')" style="position:absolute; top:68%; left:87%; transform:translate(-50%,-50%); background:rgba(24,20,16,0.92); color:#fde047; border:2px solid #eab308; padding:6px 11px; border-radius:8px; font-size:0.84rem; box-shadow:0 4px 10px rgba(0,0,0,0.7); z-index:5;">
+              🏠 Casa (Zaino & Deposito)
+            </button>
+          </div>
+        </div>
+		
+		        <div id="building-panel-wrapper" class="hidden">
+          <div style="margin-bottom:8px;">
+            <button type="button" id="btn-back-to-map" onclick="backToVillageMap()" style="background:linear-gradient(180deg, #374151 0%, #1f2937 100%);">
+              ⬅️ Torna alla Mappa del Villaggio
+            </button>
+          </div>
+
+          <div id="tab-training" class="card tab-content hidden">
+            <h3>💪 Allenamento Caratteristiche — Punti disponibili: <span id="free-points">0</span></h3>
+            <div class="stat-row"><span>🛡️ <strong>Costituzione</strong>: <span id="stat-cos">5</span></span><button type="button" onclick="upgradeStat('cos')">+1</button></div>
+            <div class="stat-row"><span>🧠 <strong>Mente</strong>: <span id="stat-mnd">5</span></span><button type="button" onclick="upgradeStat('mnd')">+1</button></div>
+            <div class="stat-row"><span>🥾 <strong>Agilità</strong>: <span id="stat-agi">5</span></span><button type="button" onclick="upgradeStat('agi')">+1</button></div>
+            <div class="stat-row"><span>💪 <strong>Taijutsu</strong>: <span id="stat-tai">5</span></span><button type="button" onclick="upgradeStat('tai')">+1</button></div>
+            <div class="stat-row"><span>🔮 <strong>Ninjutsu</strong>: <span id="stat-nin">5</span></span><button type="button" onclick="upgradeStat('nin')">+1</button></div>
+            <div class="stat-row"><span>👁️ <strong>Genjutsu</strong>: <span id="stat-gen">5</span></span><button type="button" onclick="upgradeStat('gen')">+1</button></div>
+            <hr>
+          </div>
+
+          <div id="tab-academy" class="card tab-content hidden">
+            <h3>🏫 Accademia Ninja & Tecniche</h3>
+            <div id="jutsu-list"></div>
+          </div>
+
+          <div id="tab-armory" class="card tab-content hidden">
+            <h3>🗡️ Armeria & Sartoria Ninja</h3>
+            <div id="shop-list"></div>
+          </div>
+
+          <div id="tab-inventory" class="card tab-content hidden">
+            <h3>🏠 Casa del Ninja — Zaino & Deposito</h3>
+            <div id="inventory-panel"></div>
+          </div>
+
+          <div id="tab-missions" class="card tab-content hidden">
+            <div id="village-hub-header">
+              <h3>🚪 Cancelli del Villaggio — Ufficio Missioni & Squadra</h3>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                <button type="button" onclick="createRoom()">👑 Crea Stanza Cooperativa</button>
+                <input type="text" id="join-code" placeholder="Codice stanza (es. KONOHA-1234)" style="width:220px; margin:0;">
+                <button type="button" class="secondary" onclick="joinRoom()">🤝 Unisciti</button>
+              </div>
+              <p id="room-status" style="font-size:0.85rem; color:#5c452d;">Modalità Giocatore Singolo attiva.</p>
+              <div id="mission-starters" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+                <button type="button" id="btn-miss-D" onclick="startPbCMission('D')">📜 Missione Grado D</button>
+                <button type="button" id="btn-miss-C" onclick="startPbCMission('C')">📜 Missione Grado C</button>
+                <button type="button" id="btn-miss-B" onclick="startPbCMission('B')">📜 Missione Grado B</button>
+                <button type="button" id="btn-miss-A" onclick="startPbCMission('A')">📜 Missione Grado A</button>
+                <button type="button" id="btn-miss-S" onclick="startPbCMission('S')">📜 Missione Grado S</button>
+                <button type="button" id="btn-exam" onclick="startPromotionExam()" style="display:none; background:#b45309;">🎓 Esame Promozione</button>
+              </div>
+            </div>
+
+            <div id="party-bar" style="display:flex; gap:8px; flex-wrap:wrap; margin:10px 0;"></div>
+
+            <div id="pbc-area" class="hidden">
+              <div style="display:flex; justify-content:space-between; align-items:center; background:#2b231a; color:#f3efe6; padding:8px 12px; border-radius:8px; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+                <div id="mission-progress" style="font-size:0.9rem;"></div>
+                <button type="button" id="btn-return-village" class="hidden" onclick="returnToVillageFromMission()" style="background:linear-gradient(180deg, #15803d 0%, #14532d 100%);">🏛️ Torna al Villaggio</button>
+              </div>
+              <div id="mission-split-layout" style="display:grid; grid-template-columns:2fr 1fr; gap:12px; align-items:start;">
+                <div><div id="tactical-grid-box"></div></div>
+                <div>
+                  <div id="pbc-log" class="log-box" style="height:320px;"></div>
+                  <div id="mission-controls-box" style="background:rgba(0,0,0,0.06); padding:10px; border-radius:8px;">
+                    <label style="font-size:0.82rem; font-weight:bold;">⚡ Azione Bonus (Cure / Potenziamenti / Dōjutsu):</label>
+                    <select id="use-support-select" onchange="onSupportSelectChange()"></select>
+                    <label style="font-size:0.82rem; font-weight:bold;">⚔️ Azione Principale (Arma o Jutsu Offensivo/Controllo):</label>
+                    <select id="use-attack-select"></select>
+                    <label style="font-size:0.82rem; font-weight:bold;">🎒 Oggetto dallo Zaino:</label>
+                    <select id="use-item-select"></select>
+                    <label style="font-size:0.82rem; font-weight:bold; margin-top:6px;">💬 Azione Narrativa / Risposta:</label>
+                    <input type="text" id="pbc-action-input" placeholder="Scrivi cosa fai o rispondi...">
+                    <button type="button" onclick="sendPlayerAction()" style="width:100%; margin-top:6px; padding:10px;">⚔️ Agisci / Conferma Turno</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-settings" class="card tab-content hidden">
+            <h3>⚙️ Impostazioni & Salvataggio</h3>
+            <label>Chiave API Google Gemini (Opzionale per dialoghi IA):</label>
+            <input type="password" id="gemini-key" placeholder="Incolla chiave API...">
+            <div style="display:flex; gap:8px; margin-bottom:12px;">
+              <button type="button" onclick="saveApiKey()">Salva Chiave</button>
+              <button type="button" class="secondary" onclick="clearApiKey()">Rimuovi Chiave</button>
+            </div>
+            <p id="ai-status" style="font-size:0.85rem; color:#5c452d;">Modalità offline attiva.</p>
+            <hr>
+            <button type="button" class="danger" onclick="resetCharacter()">🗑️ Elimina Personaggio e Ricomincia</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="peerjs.min.js"></script>
+  <script src="icons.js"></script>
+  <script src="clans.js"></script>
+  <script src="items.js"></script>
+  <script src="jutsus_basic.js"></script>
+  <script src="jutsus_elements.js"></script>
+  <script src="academy.js"></script>
+  <script src="events.js"></script>
+  <script src="game.js"></script>
+  <script src="combat.js"></script>
+</body>
+</html>
+

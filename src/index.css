@@ -1,0 +1,1286 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #efe4cd;
+    background-image:
+      radial-gradient(circle at 18% 0%, #f8f0de 0%, rgba(248, 240, 222, 0) 48%),
+      radial-gradient(circle at 84% 12%, #e9d7b5 0%, rgba(233, 215, 181, 0) 52%),
+      linear-gradient(180deg, #efe4cd 0%, #e4d2b0 100%);
+    color: #2b1e12;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.48;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm bright sunlit scroll panel */
+.parchment-panel,
+.panel-parchment {
+  background: linear-gradient(180deg, #fffaf0 0%, #f3e6cb 100%);
+  border: 1.5px solid #b8986b;
+  box-shadow: 0 6px 20px rgba(72, 48, 22, 0.12);
+}
+
+/* Warm cedar wood frame (lighter and richer than black) */
+.wood-panel,
+.panel-wood {
+  background: linear-gradient(180deg, #4b3522 0%, #382719 100%);
+  border: 1.5px solid #8a6842;
+  box-shadow: 0 8px 22px rgba(56, 38, 20, 0.22);
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+@keyframes dmgPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.55);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, -14px) scale(1.32);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -22px) scale(1.0);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(-50%, -40px) scale(1.0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -58px) scale(0.88);
+  }
+}
+
+.dmg-float-damage {
+  color: #ff3b3b;
+  text-shadow:
+    -1.5px -1.5px 0 #3b0808,
+    1.5px -1.5px 0 #3b0808,
+    -1.5px 1.5px 0 #3b0808,
+    1.5px 1.5px 0 #3b0808,
+    0 3px 8px rgba(0, 0, 0, 0.85);
+}
+
+.dmg-float-crit {
+  color: #ff1f1f;
+  text-shadow:
+    -2px -2px 0 #2f0404,
+    2px -2px 0 #2f0404,
+    -2px 2px 0 #2f0404,
+    2px 2px 0 #2f0404,
+    0 0 12px rgba(251, 191, 36, 0.9),
+    0 4px 10px rgba(0, 0, 0, 0.9);
+}
+
+.dmg-float-heal {
+  color: #22c55e;
+  text-shadow:
+    -1.5px -1.5px 0 #052e16,
+    1.5px -1.5px 0 #052e16,
+    -1.5px 1.5px 0 #052e16,
+    1.5px 1.5px 0 #052e16,
+    0 0 10px rgba(74, 222, 128, 0.5),
+    0 3px 8px rgba(0, 0, 0, 0.85);
+}
+
+.dmg-float-chakra {
+  color: #38bdf8;
+  text-shadow:
+    -1.5px -1.5px 0 #082f49,
+    1.5px -1.5px 0 #082f49,
+    -1.5px 1.5px 0 #082f49,
+    1.5px 1.5px 0 #082f49,
+    0 0 10px rgba(56, 189, 248, 0.55),
+    0 3px 8px rgba(0, 0, 0, 0.85);
+}
+
+.dmg-float-outline {
+  text-shadow:
+    -1.2px -1.2px 0 rgba(15, 10, 6, 0.95),
+    1.2px -1.2px 0 rgba(15, 10, 6, 0.95),
+    -1.2px 1.2px 0 rgba(15, 10, 6, 0.95),
+    1.2px 1.2px 0 rgba(15, 10, 6, 0.95),
+    0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+/* 4-Frame Sprite-Sheet Animation: Proiettile Acquatico */
+@keyframes waterChargeOrb {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -55%) scale(0.35) rotate(-18deg);
+  }
+  28% {
+    opacity: 1;
+    transform: translate(-50%, -55%) scale(1.06) rotate(4deg);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(-50%, -55%) scale(0.96) rotate(12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -55%) scale(1.25) rotate(22deg);
+  }
+}
+
+@keyframes waterBulletFly {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(0, 0) rotate(var(--wb-rot, 0deg)) scaleY(var(--wb-flipy, 1)) scale(0.55);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(calc(var(--wb-dx, 0px) * 0.14), calc(var(--wb-dy, 0px) * 0.14)) rotate(var(--wb-rot, 0deg)) scaleY(var(--wb-flipy, 1)) scale(1.02);
+  }
+  84% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(calc(var(--wb-dx, 0px) * 0.92), calc(var(--wb-dy, 0px) * 0.92)) rotate(var(--wb-rot, 0deg)) scaleY(var(--wb-flipy, 1)) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--wb-dx, 0px), var(--wb-dy, 0px)) rotate(var(--wb-rot, 0deg)) scaleY(var(--wb-flipy, 1)) scale(0.75);
+  }
+}
+
+@keyframes waterSplashImpact {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -78%) scale(0.35);
+  }
+  26% {
+    opacity: 1;
+    transform: translate(-50%, -78%) scale(1.16);
+  }
+  68% {
+    opacity: 0.95;
+    transform: translate(-50%, -78%) scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -74%) scale(1.22);
+  }
+}
+
+@keyframes waterRippleFade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.58);
+  }
+  25% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.36);
+  }
+}
+
+/* 5x4 Sprite-Sheet Animations: Velo di Nebbia, Muro, Prigione, Drago, Grande Onda */
+@keyframes wvfxFadePulse {
+  0% { opacity: 0; transform: translate(-50%, -55%) scale(0.98); }
+  2% { opacity: 0.44; transform: translate(-50%, -55%) scale(1.0); }
+  97% { opacity: 0.42; transform: translate(-50%, -55%) scale(1.02); }
+  100% { opacity: 0; transform: translate(-50%, -55%) scale(1.03); }
+}
+
+@keyframes wvfxWallRise {
+  0% { opacity: 0; transform: translate(-50%, -88%) scaleX(var(--wall-flip, 1)) scaleY(0.95); }
+  2% { opacity: 0.96; transform: translate(-50%, -88%) scaleX(var(--wall-flip, 1)) scaleY(1.0); }
+  97% { opacity: 0.95; transform: translate(-50%, -88%) scaleX(var(--wall-flip, 1)) scaleY(1.01); }
+  100% { opacity: 0; transform: translate(-50%, -88%) scaleX(var(--wall-flip, 1)) scaleY(1.0); }
+}
+
+@keyframes wvfxPrisonForm {
+  0% { opacity: 0; transform: translate(-50%, -72%) scale(0.98); }
+  2% { opacity: 0.56; transform: translate(-50%, -72%) scale(1.0); }
+  97% { opacity: 0.52; transform: translate(-50%, -72%) scale(1.01); }
+  100% { opacity: 0; transform: translate(-50%, -72%) scale(1.02); }
+}
+
+@keyframes wvfxDragonVortex {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4) rotate(-25deg);
+  }
+  30% {
+    opacity: 0.96;
+    transform: translate(-50%, -50%) scale(1.06) rotate(12deg);
+  }
+  78% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1.1) rotate(35deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.24) rotate(55deg);
+  }
+}
+
+@keyframes wvfxDragonFly {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(0, 0) rotate(var(--wd-rot, 0deg)) scaleX(var(--wd-flipy, 1)) scale(0.5);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(calc(var(--wd-dx, 0px) * 0.16), calc(var(--wd-dy, 0px) * 0.16)) rotate(var(--wd-rot, 0deg)) scaleX(var(--wd-flipy, 1)) scale(1.04);
+  }
+  84% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(calc(var(--wd-dx, 0px) * 0.92), calc(var(--wd-dy, 0px) * 0.92)) rotate(var(--wd-rot, 0deg)) scaleX(var(--wd-flipy, 1)) scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--wd-dx, 0px), var(--wd-dy, 0px)) rotate(var(--wd-rot, 0deg)) scaleX(var(--wd-flipy, 1)) scale(0.86);
+  }
+}
+
+@keyframes wvfxDragonBite {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -55%) scaleX(var(--wall-flip, 1)) scale(0.55);
+  }
+  26% {
+    opacity: 1;
+    transform: translate(-50%, -55%) scaleX(var(--wall-flip, 1)) scale(1.12);
+  }
+  72% {
+    opacity: 0.95;
+    transform: translate(-50%, -55%) scaleX(var(--wall-flip, 1)) scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -55%) scaleX(var(--wall-flip, 1)) scale(1.18);
+  }
+}
+
+@keyframes wvfxWaveStage {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -62%) scaleX(var(--wall-flip, 1)) scale(0.72);
+  }
+  26% {
+    opacity: 0.98;
+    transform: translate(-50%, -62%) scaleX(var(--wall-flip, 1)) scale(1.05);
+  }
+  76% {
+    opacity: 0.9;
+    transform: translate(-50%, -62%) scaleX(var(--wall-flip, 1)) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -62%) scaleX(var(--wall-flip, 1)) scale(1.16);
+  }
+}
+
+@keyframes wvfxPersistMist {
+  0%, 100% {
+    transform: translate(-50%, -55%) scale(1) translateX(-4px);
+  }
+  50% {
+    transform: translate(-50%, -57%) scale(1.04) translateX(4px);
+  }
+}
+
+@keyframes wvfxPersistPuddle {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+
+@keyframes wvfxPersistWall {
+  0%, 100% {
+    filter: brightness(1) drop-shadow(0 0 6px rgba(56, 189, 248, 0.45));
+  }
+  50% {
+    filter: brightness(1.12) drop-shadow(0 0 11px rgba(125, 211, 252, 0.72));
+  }
+}
+
+@keyframes wvfxPersistPrison {
+  0%, 100% {
+    transform: translate(-50%, -55%) scale(0.98);
+  }
+  50% {
+    transform: translate(-50%, -58%) scale(1.04);
+  }
+}
+
+/* Dofus-style lively raster sprite animations */
+@keyframes spriteIdleBreathe {
+  0%, 100% {
+    transform: translateY(0) scaleX(1) scaleY(1);
+  }
+  50% {
+    transform: translateY(-2px) scaleX(1.018) scaleY(0.985);
+  }
+}
+
+@keyframes spriteWalkHop {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  25%, 75% {
+    transform: translateY(-2.5px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes spritePaperDollWalk {
+  0% {
+    transform: translateY(0) rotate(0deg) scaleX(1.04) scaleY(0.95);
+  }
+  25% {
+    transform: translateY(-8px) rotate(4deg) scaleX(0.97) scaleY(1.04);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg) scaleX(1.04) scaleY(0.95);
+  }
+  75% {
+    transform: translateY(-8px) rotate(-4deg) scaleX(0.97) scaleY(1.04);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scaleX(1.04) scaleY(0.95);
+  }
+}
+
+@keyframes spriteEnemyWalk {
+  0% {
+    transform: translateY(0) rotate(0deg) scaleX(1.06) scaleY(0.93);
+  }
+  25% {
+    transform: translateY(-9px) rotate(6deg) scaleX(0.95) scaleY(1.05);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg) scaleX(1.06) scaleY(0.93);
+  }
+  75% {
+    transform: translateY(-9px) rotate(-6deg) scaleX(0.95) scaleY(1.05);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scaleX(1.06) scaleY(0.93);
+  }
+}
+
+@keyframes spriteAttackLunge {
+  0% {
+    transform: translateX(0) translateY(0) scale(1);
+    filter: brightness(1);
+  }
+  18% {
+    transform: translateX(-7px) translateY(2px) scaleX(1.06) scaleY(0.92);
+    filter: brightness(1.08);
+  }
+  42% {
+    transform: translateX(22px) translateY(-5px) rotate(8deg) scale(1.1);
+    filter: brightness(1.35) drop-shadow(0 0 10px rgba(253, 224, 71, 0.85));
+  }
+  68% {
+    transform: translateX(12px) translateY(-1px) rotate(4deg) scale(1.03);
+    filter: brightness(1.12);
+  }
+  100% {
+    transform: translateX(0) translateY(0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes spriteCastAura {
+  0% {
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+  30% {
+    transform: translateY(-9px) scale(1.08);
+    filter: brightness(1.42) drop-shadow(0 0 14px rgba(56, 189, 248, 0.9));
+  }
+  65% {
+    transform: translateY(-7px) scale(1.06);
+    filter: brightness(1.28) drop-shadow(0 0 10px rgba(125, 211, 252, 0.75));
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes spriteHurtRecoil {
+  0% {
+    transform: translateX(0) rotate(0deg);
+    filter: brightness(1);
+  }
+  15% {
+    transform: translateX(-11px) rotate(-9deg) scaleX(0.94) scaleY(1.04);
+    filter: brightness(2.4) saturate(0.2);
+  }
+  38% {
+    transform: translateX(7px) rotate(5deg);
+    filter: brightness(1.45) sepia(0.35) hue-rotate(-35deg);
+  }
+  62% {
+    transform: translateX(-4px) rotate(-3deg);
+    filter: brightness(1.15);
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+    filter: brightness(1);
+  }
+}
+
+@keyframes turnRingPulse {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes dustPuff {
+  0% {
+    opacity: 0.85;
+    transform: translate(0, 0) scale(0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-14px, -7px) scale(1.55);
+  }
+}
+
+@keyframes arenaImpactShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-3px, 2px); }
+  40% { transform: translate(3px, -2px); }
+  60% { transform: translate(-2px, -1px); }
+  80% { transform: translate(2px, 1px); }
+}
+
+@keyframes vfxShockwave {
+  0% { opacity: 0.95; transform: scale(0.18); }
+  100% { opacity: 0; transform: scale(2.05); }
+}
+
+@keyframes vfxFadeRise {
+  0% { opacity: 0; transform: translateY(12px) scale(0.7); }
+  25% { opacity: 1; transform: translateY(-5px) scale(1.12); }
+  100% { opacity: 0; transform: translateY(-32px) scale(1.15); }
+}
+
+@keyframes vfxSlashArc {
+  0% { opacity: 0; transform: scale(0.38) rotate(-40deg); }
+  30% { opacity: 1; transform: scale(1.25) rotate(16deg); }
+  100% { opacity: 0; transform: scale(1.55) rotate(44deg); }
+}
+
+@keyframes vfxSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(720deg); }
+}
+
+@keyframes vfxFlash {
+  0% { opacity: 1; }
+  45% { opacity: 0.92; }
+  100% { opacity: 0; }
+}
+
+@keyframes wdfxGustSwirl {
+  0% { opacity: 0; transform: translate(-50%, -62%) scale(0.55); }
+  28% { opacity: 0.74; transform: translate(-50%, -64%) scale(1.0); }
+  72% { opacity: 0.62; transform: translate(-50%, -66%) scale(1.12); }
+  100% { opacity: 0; transform: translate(-50%, -70%) scale(1.22); }
+}
+
+@keyframes wdfxGustFly {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--wd-rot, 0deg)) scaleX(var(--wall-flip, 1)) scale(0.6); }
+  16% { opacity: 0.78; transform: translate(calc(-50% + var(--wd-dx, 0cqw) * 0.14), calc(-50% + var(--wd-dy, 0cqh) * 0.14)) rotate(var(--wd-rot, 0deg)) scaleX(var(--wall-flip, 1)) scale(1.0); }
+  84% { opacity: 0.74; transform: translate(calc(-50% + var(--wd-dx, 0cqw) * 0.94), calc(-50% + var(--wd-dy, 0cqh) * 0.94)) rotate(var(--wd-rot, 0deg)) scaleX(var(--wall-flip, 1)) scale(1.06); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--wd-dx, 0cqw)), calc(-50% + var(--wd-dy, 0cqh))) rotate(var(--wd-rot, 0deg)) scaleX(var(--wall-flip, 1)) scale(1.14); }
+}
+
+@keyframes wdfxGustImpact {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.45); }
+  26% { opacity: 0.78; transform: translate(-50%, -50%) scale(1.08); }
+  70% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.18); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.28); }
+}
+
+@keyframes wdfxGustWisp {
+  0% { opacity: 0; transform: translate(-50%, -55%) scale(0.75); }
+  30% { opacity: 0.62; transform: translate(-44%, -58%) scale(1.02); }
+  100% { opacity: 0; transform: translate(-30%, -66%) scale(1.24); }
+}
+
+@keyframes wdfxVeilStage {
+  0% { opacity: 0; transform: translate(-50%, -56%) scale(0.76); }
+  18% { opacity: 0.78; transform: translate(-50%, -58%) scale(1.02); }
+  82% { opacity: 0.66; transform: translate(-50%, -60%) scale(1.06); }
+  100% { opacity: 0; transform: translate(-50%, -62%) scale(1.1); }
+}
+
+@keyframes wdfxBladeOrb {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5) rotate(0deg); }
+  18% { opacity: 0.94; transform: translate(-50%, -50%) scale(1.04) rotate(120deg); }
+  82% { opacity: 0.86; transform: translate(-50%, -50%) scale(1.08) rotate(260deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.16) rotate(340deg); }
+}
+
+@keyframes wdfxBladeFly {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--wd-rot, 0deg)) scaleX(var(--wall-flip, 1)) scale(0.65); }
+  14% { opacity: 0.94; transform: translate(calc(-50% + var(--wd-dx, 0cqw) * 0.14), calc(-50% + var(--wd-dy, 0cqh) * 0.14)) rotate(var(--wd-rot, 0deg)) scaleX(var(--wall-flip, 1)) scale(1.02); }
+  86% { opacity: 0.9; transform: translate(calc(-50% + var(--wd-dx, 0cqw) * 0.95), calc(-50% + var(--wd-dy, 0cqh) * 0.95)) rotate(var(--wd-rot, 0deg)) scaleX(var(--wall-flip, 1)) scale(1.1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--wd-dx, 0cqw)), calc(-50% + var(--wd-dy, 0cqh))) rotate(var(--wd-rot, 0deg)) scaleX(var(--wall-flip, 1)) scale(1.16); }
+}
+
+@keyframes wdfxBladeImpact {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.52); }
+  16% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.08); }
+  80% { opacity: 0.82; transform: translate(-50%, -50%) scale(1.16); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.24); }
+}
+
+@keyframes wdfxVortexFunnel {
+  0% { opacity: 0; transform: translate(-50%, -84%) scale(0.65, 0.45); }
+  18% { opacity: 0.92; transform: translate(-50%, -84%) scale(1.0, 1.0); }
+  82% { opacity: 0.86; transform: translate(-50%, -84%) scale(1.05, 1.04); }
+  100% { opacity: 0; transform: translate(-50%, -84%) scale(1.09, 1.06); }
+}
+
+@keyframes wdfxVortexDissipate {
+  0% { opacity: 0; transform: translate(-50%, -56%) scale(0.82); }
+  18% { opacity: 0.78; transform: translate(-50%, -58%) scale(1.02); }
+  80% { opacity: 0.56; transform: translate(-50%, -60%) scale(1.1); }
+  100% { opacity: 0; transform: translate(-50%, -62%) scale(1.18); }
+}
+
+@keyframes wdfxShurikenOrb {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.55) rotate(0deg); }
+  18% { opacity: 0.92; transform: translate(-50%, -50%) scale(1.04) rotate(160deg); }
+  82% { opacity: 0.88; transform: translate(-50%, -50%) scale(1.08) rotate(360deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.14) rotate(440deg); }
+}
+
+@keyframes wdfxShurikenFly {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.6) rotate(0deg); }
+  14% { opacity: 0.92; transform: translate(calc(-50% + var(--wd-dx, 0cqw) * 0.14), calc(-50% + var(--wd-dy, 0cqh) * 0.14)) scale(1.0) rotate(140deg); }
+  86% { opacity: 0.88; transform: translate(calc(-50% + var(--wd-dx, 0cqw) * 0.96), calc(-50% + var(--wd-dy, 0cqh) * 0.96)) scale(1.1) rotate(580deg); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--wd-dx, 0cqw)), calc(-50% + var(--wd-dy, 0cqh))) scale(1.16) rotate(680deg); }
+}
+
+@keyframes wdfxShurikenDome {
+  0% { opacity: 0; transform: translate(-50%, -62%) scale(0.45); }
+  16% { opacity: 0.66; transform: translate(-50%, -62%) scale(1.0); }
+  80% { opacity: 0.54; transform: translate(-50%, -62%) scale(1.06); }
+  100% { opacity: 0; transform: translate(-50%, -64%) scale(1.12); }
+}
+
+@keyframes wdfxShurikenRing {
+  0% { opacity: 0; transform: translate(-50%, -56%) scale(0.72); }
+  18% { opacity: 0.6; transform: translate(-50%, -56%) scale(1.0); }
+  80% { opacity: 0.44; transform: translate(-50%, -56%) scale(1.12); }
+  100% { opacity: 0; transform: translate(-50%, -56%) scale(1.2); }
+}
+
+@keyframes wdfxPersistVeil {
+  0%, 100% { transform: translate(-50%, -52%) scale(0.96); }
+  50% { transform: translate(-50%, -55%) scale(1.04); }
+}
+
+@keyframes icfxNeedlesCondense {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.55); }
+  18% { opacity: 0.92; transform: translate(-50%, -52%) scale(1.02); }
+  82% { opacity: 0.84; transform: translate(-50%, -54%) scale(1.06); }
+  100% { opacity: 0; transform: translate(-50%, -56%) scale(1.12); }
+}
+
+@keyframes icfxNeedlesVolley {
+  0% { opacity: 0; transform: translate(-50%, -50%) scaleX(var(--wall-flip, 1)) scale(0.68); }
+  14% { opacity: 0.95; transform: translate(calc(-50% + var(--wd-dx, 0cqw) * 0.14), calc(-50% + var(--wd-dy, 0cqh) * 0.14)) scaleX(var(--wall-flip, 1)) scale(1.0); }
+  86% { opacity: 0.9; transform: translate(calc(-50% + var(--wd-dx, 0cqw) * 0.92), calc(-50% + var(--wd-dy, 0cqh) * 0.92)) scaleX(var(--wall-flip, 1)) scale(1.05); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--wd-dx, 0cqw)), calc(-50% + var(--wd-dy, 0cqh))) scaleX(var(--wall-flip, 1)) scale(1.1); }
+}
+
+@keyframes icfxNeedlesImpact {
+  0% { opacity: 0; transform: translate(-50%, -72%) scaleX(var(--wall-flip, 1)) scale(0.7); }
+  16% { opacity: 0.94; transform: translate(-50%, -72%) scaleX(var(--wall-flip, 1)) scale(1.02); }
+  82% { opacity: 0.82; transform: translate(-50%, -72%) scaleX(var(--wall-flip, 1)) scale(1.05); }
+  100% { opacity: 0; transform: translate(-50%, -72%) scaleX(var(--wall-flip, 1)) scale(1.08); }
+}
+
+@keyframes icfxNeedlesMist {
+  0% { opacity: 0; transform: translate(-50%, -56%) scale(0.8); }
+  18% { opacity: 0.72; transform: translate(-50%, -58%) scale(1.02); }
+  80% { opacity: 0.5; transform: translate(-50%, -60%) scale(1.08); }
+  100% { opacity: 0; transform: translate(-50%, -62%) scale(1.14); }
+}
+
+@keyframes icfxMirrorsFrost {
+  0% { opacity: 0; transform: translate(-50%, -54%) scale(0.65); }
+  18% { opacity: 0.88; transform: translate(-50%, -54%) scale(1.02); }
+  82% { opacity: 0.8; transform: translate(-50%, -54%) scale(1.05); }
+  100% { opacity: 0; transform: translate(-50%, -54%) scale(1.08); }
+}
+
+@keyframes icfxMirrorsRise {
+  0% { opacity: 0; transform: translate(-50%, -62%) scale(0.9, 0.55); }
+  18% { opacity: 0.9; transform: translate(-50%, -62%) scale(1.0, 1.0); }
+  82% { opacity: 0.86; transform: translate(-50%, -62%) scale(1.02, 1.02); }
+  100% { opacity: 0; transform: translate(-50%, -62%) scale(1.03, 1.02); }
+}
+
+@keyframes icfxMirrorsActive {
+  0% { opacity: 0; transform: translate(-50%, -62%) scale(0.94); }
+  16% { opacity: 0.84; transform: translate(-50%, -62%) scale(1.0); }
+  82% { opacity: 0.82; transform: translate(-50%, -62%) scale(1.03); }
+  100% { opacity: 0; transform: translate(-50%, -62%) scale(1.05); }
+}
+
+@keyframes icfxMirrorsShatter {
+  0% { opacity: 0; transform: translate(-50%, -62%) scale(0.95); }
+  16% { opacity: 0.94; transform: translate(-50%, -62%) scale(1.04); }
+  80% { opacity: 0.72; transform: translate(-50%, -62%) scale(1.1); }
+  100% { opacity: 0; transform: translate(-50%, -64%) scale(1.18); }
+}
+
+/* Fire (Katon) */
+@keyframes frfxOrb {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.55); }
+  18% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.04); }
+  82% { opacity: 0.88; transform: translate(-50%, -50%) scale(1.08); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.14); }
+}
+
+@keyframes frfxProjFly {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--wd-rot, 0deg)) scaleX(var(--wall-flip, 1)) scale(0.65); }
+  14% { opacity: 0.96; transform: translate(calc(-50% + var(--wd-dx, 0cqw) * 0.14), calc(-50% + var(--wd-dy, 0cqh) * 0.14)) rotate(var(--wd-rot, 0deg)) scaleX(var(--wall-flip, 1)) scale(1.02); }
+  86% { opacity: 0.94; transform: translate(calc(-50% + var(--wd-dx, 0cqw) * 0.95), calc(-50% + var(--wd-dy, 0cqh) * 0.95)) rotate(var(--wd-rot, 0deg)) scaleX(var(--wall-flip, 1)) scale(1.08); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--wd-dx, 0cqw)), calc(-50% + var(--wd-dy, 0cqh))) rotate(var(--wd-rot, 0deg)) scaleX(var(--wall-flip, 1)) scale(1.14); }
+}
+
+@keyframes frfxBlast {
+  0% { opacity: 0; transform: translate(-50%, -54%) scale(0.52); }
+  16% { opacity: 0.95; transform: translate(-50%, -54%) scale(1.08); }
+  80% { opacity: 0.8; transform: translate(-50%, -54%) scale(1.14); }
+  100% { opacity: 0; transform: translate(-50%, -56%) scale(1.2); }
+}
+
+@keyframes frfxDissipate {
+  0% { opacity: 0; transform: translate(-50%, -58%) scale(0.82); }
+  18% { opacity: 0.72; transform: translate(-50%, -62%) scale(1.02); }
+  80% { opacity: 0.48; transform: translate(-50%, -66%) scale(1.1); }
+  100% { opacity: 0; transform: translate(-50%, -70%) scale(1.16); }
+}
+
+@keyframes frfxAshCloud {
+  0% { opacity: 0; transform: translate(-50%, -58%) scale(0.8); }
+  18% { opacity: 0.56; transform: translate(-50%, -60%) scale(1.02); }
+  82% { opacity: 0.5; transform: translate(-50%, -62%) scale(1.05); }
+  100% { opacity: 0; transform: translate(-50%, -64%) scale(1.08); }
+}
+
+@keyframes frfxAshBurst {
+  0% { opacity: 0; transform: translate(-50%, -58%) scale(0.84); }
+  16% { opacity: 0.62; transform: translate(-50%, -60%) scale(1.04); }
+  82% { opacity: 0.52; transform: translate(-50%, -62%) scale(1.07); }
+  100% { opacity: 0; transform: translate(-50%, -64%) scale(1.1); }
+}
+
+@keyframes frfxAnnihStage {
+  0% { opacity: 0; transform: translate(-50%, -74%) scaleX(var(--wall-flip, 1)) scale(0.76, 0.6); }
+  18% { opacity: 0.86; transform: translate(-50%, -74%) scaleX(var(--wall-flip, 1)) scale(1.02, 1.0); }
+  82% { opacity: 0.78; transform: translate(-50%, -74%) scaleX(var(--wall-flip, 1)) scale(1.05, 1.04); }
+  100% { opacity: 0; transform: translate(-50%, -74%) scaleX(var(--wall-flip, 1)) scale(1.08, 1.05); }
+}
+
+/* Earth (Doton) — strictly anchored to shared bottom-center box */
+@keyframes erfxWallRise {
+  0% { opacity: 0; transform: translate(-50%, -88%) scaleX(var(--wall-flip, 1)); }
+  2% { opacity: 0.96; transform: translate(-50%, -88%) scaleX(var(--wall-flip, 1)); }
+  97% { opacity: 0.95; transform: translate(-50%, -88%) scaleX(var(--wall-flip, 1)); }
+  100% { opacity: 0; transform: translate(-50%, -88%) scaleX(var(--wall-flip, 1)); }
+}
+
+@keyframes erfxGroundPop {
+  0% { opacity: 0; transform: translate(-50%, -56%) scale(0.96); }
+  2% { opacity: 0.92; transform: translate(-50%, -56%) scale(1.0); }
+  97% { opacity: 0.88; transform: translate(-50%, -56%) scale(1.02); }
+  100% { opacity: 0; transform: translate(-50%, -56%) scale(1.02); }
+}
+
+@keyframes erfxGolemCharge {
+  0% { opacity: 0; transform: translate(-50%, -78%) scaleX(var(--wall-flip, 1)) scale(0.8); }
+  14% { opacity: 0.96; transform: translate(calc(-50% + var(--wd-dx, 0cqw) * 0.16), calc(-78% + var(--wd-dy, 0cqh) * 0.16)) scaleX(var(--wall-flip, 1)) scale(1.0); }
+  86% { opacity: 0.96; transform: translate(calc(-50% + var(--wd-dx, 0cqw) * 0.94), calc(-78% + var(--wd-dy, 0cqh) * 0.94)) scaleX(var(--wall-flip, 1)) scale(1.03); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--wd-dx, 0cqw)), calc(-78% + var(--wd-dy, 0cqh))) scaleX(var(--wall-flip, 1)) scale(1.05); }
+}
+
+@keyframes erfxGolemSmash {
+  0% { opacity: 0; transform: translate(-50%, -78%) scaleX(var(--wall-flip, 1)) scale(0.94, 1.06); }
+  16% { opacity: 0.98; transform: translate(-50%, -74%) scaleX(var(--wall-flip, 1)) scale(1.08, 0.96); }
+  82% { opacity: 0.9; transform: translate(-50%, -74%) scaleX(var(--wall-flip, 1)) scale(1.04, 0.98); }
+  100% { opacity: 0; transform: translate(-50%, -74%) scaleX(var(--wall-flip, 1)) scale(1.05, 0.96); }
+}
+
+@keyframes erfxPillarsRise {
+  0% { opacity: 0; transform: translate(-50%, -84%); }
+  2% { opacity: 0.88; transform: translate(-50%, -84%); }
+  97% { opacity: 0.84; transform: translate(-50%, -84%); }
+  100% { opacity: 0; transform: translate(-50%, -84%); }
+}
+
+@keyframes lvfxCrustFade {
+  0% { opacity: 0; transform: translate(-50%, -56%) scale(0.95); }
+  10% { opacity: 0.78; transform: translate(-50%, -56%) scale(1.0); }
+  92% { opacity: 0.68; transform: translate(-50%, -56%) scale(1.03); }
+  100% { opacity: 0; transform: translate(-50%, -56%) scale(1.05); }
+}
+
+/* Genjutsu — strict mutual exclusion (zero crossfade overlap) */
+@keyframes gnfxKaiPulse {
+  0% { opacity: 0; transform: translate(-50%, -50%); }
+  2% { opacity: 0.88; transform: translate(-50%, -50%); }
+  97% { opacity: 0.82; transform: translate(-50%, -50%); }
+  100% { opacity: 0; transform: translate(-50%, -50%); }
+}
+
+@keyframes gnfxKokohiSwirl {
+  0% { opacity: 0; transform: translate(-50%, -52%); }
+  2% { opacity: 0.64; transform: translate(-50%, -52%); }
+  97% { opacity: 0.58; transform: translate(-50%, -52%); }
+  100% { opacity: 0; transform: translate(-50%, -52%); }
+}
+
+/* Prigione dell'Albero: ALL 4 frames locked to EXACT same bottom-center ground anchor (-50%, -86%)! */
+@keyframes gnfxJubakuFrame {
+  0% { opacity: 0; transform: translate(-50%, -86%); }
+  2% { opacity: 0.84; transform: translate(-50%, -86%); }
+  97% { opacity: 0.8; transform: translate(-50%, -86%); }
+  100% { opacity: 0; transform: translate(-50%, -86%); }
+}
+
+@keyframes gnfxJubakuFade {
+  0% { opacity: 0; transform: translate(-50%, -86%); }
+  8% { opacity: 0.78; transform: translate(-50%, -86%); }
+  70% { opacity: 0.56; transform: translate(-50%, -86%); }
+  100% { opacity: 0; transform: translate(-50%, -86%); }
+}
+
+@keyframes gnfxNirvanaDrift {
+  0% { opacity: 0; transform: translate(-50%, -58%) translateY(-6px); }
+  4% { opacity: 0.82; transform: translate(-50%, -58%) translateY(0px); }
+  96% { opacity: 0.76; transform: translate(-50%, -58%) translateY(6px); }
+  100% { opacity: 0; transform: translate(-50%, -58%) translateY(8px); }
+}
+
+@keyframes gnfxDarkFrame {
+  0% { opacity: 0; transform: translate(-50%, -82%); }
+  2% { opacity: 0.56; transform: translate(-50%, -82%); }
+  97% { opacity: 0.5; transform: translate(-50%, -82%); }
+  100% { opacity: 0; transform: translate(-50%, -82%); }
+}
+
+/* Strict one-frame-only end fade for persistent effects (phase === 'end') */
+@keyframes vfxEndFadeOut {
+  0% { opacity: 0; }
+  10% { opacity: 0.82; }
+  62% { opacity: 0.64; }
+  100% { opacity: 0; }
+}
+
+.vfx-end-wall { transform: translate(-50%, -88%) scaleX(var(--wall-flip, 1)); animation: vfxEndFadeOut 0.78s ease-out both; }
+.vfx-end-pillars { transform: translate(-50%, -84%); animation: vfxEndFadeOut 0.78s ease-out both; }
+.vfx-end-jubaku { transform: translate(-50%, -86%); animation: vfxEndFadeOut 0.82s ease-out both; }
+.vfx-end-dark { transform: translate(-50%, -82%); animation: vfxEndFadeOut 0.82s ease-out both; }
+.vfx-end-prison { transform: translate(-50%, -72%); animation: vfxEndFadeOut 0.78s ease-out both; }
+.vfx-end-veil { transform: translate(-50%, -74%); animation: vfxEndFadeOut 0.78s ease-out both; }
+.vfx-end-ash { transform: translate(-50%, -62%); animation: vfxEndFadeOut 0.78s ease-out both; }
+.vfx-end-nirvana { transform: translate(-50%, -58%); animation: vfxEndFadeOut 0.78s ease-out both; }
+.vfx-end-mist { transform: translate(-50%, -55%); animation: vfxEndFadeOut 0.78s ease-out both; }
+.vfx-end-ground { transform: translate(-50%, -56%); animation: vfxEndFadeOut 0.78s ease-out both; }
+.vfx-end-body { transform: translate(-50%, -52%); animation: vfxEndFadeOut 0.78s ease-out both; }
+
+/* Gentle persistent breathing that NEVER overrides parent translate anchors */
+@keyframes vfxPersistBreathe {
+  0%, 100% { scale: 0.99; filter: brightness(1); }
+  50% { scale: 1.02; filter: brightness(1.08); }
+}
+
+@keyframes erfxPersistWall {
+  0%, 100% { filter: brightness(1) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45)); }
+  50% { filter: brightness(1.07) drop-shadow(0 4px 12px rgba(217, 119, 6, 0.35)); }
+}
+
+.vfx-persist-breathe { animation: vfxPersistBreathe 3.4s ease-in-out infinite; }
+.erfx-persist-wall { animation: erfxPersistWall 2.8s ease-in-out infinite; }
+
+/* Strict zero-overlap animation slots for grounded same-spot sequences */
+@keyframes wdfxVeilStrict {
+  0% { opacity: 0; transform: translate(-50%, -74%); }
+  2% { opacity: 0.76; transform: translate(-50%, -74%); }
+  97% { opacity: 0.72; transform: translate(-50%, -74%); }
+  100% { opacity: 0; transform: translate(-50%, -74%); }
+}
+
+@keyframes wdfxVortexStrict {
+  0% { opacity: 0; transform: translate(-50%, -86%); }
+  2% { opacity: 0.9; transform: translate(-50%, -86%); }
+  97% { opacity: 0.86; transform: translate(-50%, -86%); }
+  100% { opacity: 0; transform: translate(-50%, -86%); }
+}
+
+@keyframes icfxMirrorsStrict {
+  0% { opacity: 0; transform: translate(-50%, -80%); }
+  2% { opacity: 0.86; transform: translate(-50%, -80%); }
+  97% { opacity: 0.82; transform: translate(-50%, -80%); }
+  100% { opacity: 0; transform: translate(-50%, -80%); }
+}
+
+@keyframes erfxHoleStrict {
+  0% { opacity: 0; transform: translate(-50%, -76%); }
+  2% { opacity: 0.94; transform: translate(-50%, -76%); }
+  97% { opacity: 0.9; transform: translate(-50%, -76%); }
+  100% { opacity: 0; transform: translate(-50%, -76%); }
+}
+
+@keyframes frfxAshStrict {
+  0% { opacity: 0; transform: translate(-50%, -62%); }
+  2% { opacity: 0.58; transform: translate(-50%, -62%); }
+  97% { opacity: 0.54; transform: translate(-50%, -62%); }
+  100% { opacity: 0; transform: translate(-50%, -62%); }
+}
+
+.animate-dash-flow {
+  animation: dashFlow 0.75s linear infinite;
+}
+
+.animate-dmg-pop {
+  animation: dmgPop 1.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.water-vfx-charge {
+  animation: waterChargeOrb 0.38s ease-out 0s both;
+}
+
+.water-vfx-fly {
+  animation: waterBulletFly 0.54s cubic-bezier(0.25, 0.65, 0.45, 1) 0.32s both;
+}
+
+.water-vfx-splash {
+  animation: waterSplashImpact 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.80s both;
+}
+
+.water-vfx-ripple {
+  animation: waterRippleFade 0.56s ease-out 1.22s both;
+}
+
+/* Type A — Same-spot STRICT sequential replacement (EXACT 0ms overlap: one excludes the other!) */
+.wvfx-mist-0 { animation: wvfxFadePulse 0.38s linear 0s both; }
+.wvfx-mist-1 { animation: wvfxFadePulse 0.42s linear 0.38s both; }
+.wvfx-mist-2 { animation: wvfxFadePulse 0.60s linear 0.80s both; }
+.wvfx-mist-3 { animation: wvfxFadePulse 0.54s linear 1.40s both; }
+
+.wvfx-wall-0 { animation: wvfxWallRise 0.36s linear 0s both; }
+.wvfx-wall-1 { animation: wvfxWallRise 0.40s linear 0.36s both; }
+.wvfx-wall-2 { animation: wvfxWallRise 0.58s linear 0.76s both; }
+.wvfx-wall-3 { animation: wvfxWallRise 0.52s linear 1.34s both; }
+
+.wvfx-prison-0 { animation: wvfxPrisonForm 0.38s linear 0s both; }
+.wvfx-prison-1 { animation: wvfxPrisonForm 0.42s linear 0.38s both; }
+.wvfx-prison-2 { animation: wvfxPrisonForm 0.60s linear 0.80s both; }
+.wvfx-prison-3 { animation: wvfxPrisonForm 0.52s linear 1.40s both; }
+
+/* Type B — Projectile cast -> flight -> impact -> dissipate */
+.wvfx-dragon-0 { animation: wvfxDragonVortex 0.38s ease-out 0s both; }
+.wvfx-dragon-1 { animation: wvfxDragonFly 0.54s cubic-bezier(0.25, 0.65, 0.45, 1) 0.36s both; }
+.wvfx-dragon-2 { animation: wvfxDragonBite 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.88s both; }
+.wvfx-dragon-3 { animation: waterSplashImpact 0.52s ease-out 1.34s both; }
+
+/* Type C — Directional cone expansion */
+.wvfx-wave-0 { animation: wvfxWaveStage 0.36s ease-out 0s both; }
+.wvfx-wave-1 { animation: wvfxWaveStage 0.40s ease-out 0.34s both; }
+.wvfx-wave-2 { animation: wvfxWaveStage 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both; }
+.wvfx-wave-3 { animation: waterRippleFade 0.56s ease-out 1.22s both; }
+
+.wvfx-persist-mist { animation: wvfxPersistMist 4.2s ease-in-out infinite; }
+.wvfx-persist-puddle { animation: wvfxPersistPuddle 3.6s ease-in-out infinite; }
+.wvfx-persist-wall { animation: wvfxPersistWall 2.8s ease-in-out infinite; }
+.wvfx-persist-prison { animation: wvfxPersistPrison 3s ease-in-out infinite; }
+
+.wdfx-gust-0 { animation: wdfxGustSwirl 0.36s ease-out 0s both; }
+.wdfx-gust-1 { animation: wdfxGustFly 0.50s cubic-bezier(0.25, 0.65, 0.45, 1) 0.34s both; }
+.wdfx-gust-2 { animation: wdfxGustImpact 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.82s both; }
+.wdfx-gust-3 { animation: wdfxGustWisp 0.50s ease-out 1.24s both; }
+
+.wdfx-veil-0 { animation: wdfxVeilStrict 0.36s linear 0s both; }
+.wdfx-veil-1 { animation: wdfxVeilStrict 0.40s linear 0.36s both; }
+.wdfx-veil-2 { animation: wdfxVeilStrict 0.58s linear 0.76s both; }
+.wdfx-veil-3 { animation: wdfxVeilStrict 0.52s linear 1.34s both; }
+
+.wdfx-blade-0 { animation: wdfxBladeOrb 0.36s ease-out 0s both; }
+.wdfx-blade-1 { animation: wdfxBladeFly 0.52s cubic-bezier(0.25, 0.65, 0.45, 1) 0.34s both; }
+.wdfx-blade-2 { animation: wdfxBladeImpact 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.84s both; }
+.wdfx-blade-3 { animation: wdfxVortexDissipate 0.50s ease-out 1.28s both; }
+
+.wdfx-vortex-0 { animation: wdfxVortexStrict 0.36s linear 0s both; }
+.wdfx-vortex-1 { animation: wdfxVortexStrict 0.40s linear 0.36s both; }
+.wdfx-vortex-2 { animation: wdfxVortexStrict 0.52s linear 0.76s both; }
+.wdfx-vortex-3 { animation: wdfxVortexStrict 0.50s linear 1.28s both; }
+
+.wdfx-shuriken-0 { animation: wdfxShurikenOrb 0.38s ease-out 0s both; }
+.wdfx-shuriken-1 { animation: wdfxShurikenFly 0.54s cubic-bezier(0.25, 0.65, 0.45, 1) 0.36s both; }
+.wdfx-shuriken-2 { animation: wdfxShurikenDome 0.58s cubic-bezier(0.16, 1, 0.3, 1) 0.88s both; }
+.wdfx-shuriken-3 { animation: wdfxShurikenRing 0.56s ease-out 1.44s both; }
+
+.wdfx-persist-veil { animation: wdfxPersistVeil 2.8s ease-in-out infinite; }
+
+.icfx-needles-0 { animation: icfxNeedlesCondense 0.36s ease-out 0s both; }
+.icfx-needles-1 { animation: icfxNeedlesVolley 0.50s cubic-bezier(0.25, 0.65, 0.45, 1) 0.34s both; }
+.icfx-needles-2 { animation: icfxNeedlesImpact 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.82s both; }
+.icfx-needles-3 { animation: icfxNeedlesMist 0.54s ease-out 1.28s both; }
+
+.icfx-mirrors-0 { animation: icfxMirrorsStrict 0.38s linear 0s both; }
+.icfx-mirrors-1 { animation: icfxMirrorsStrict 0.44s linear 0.38s both; }
+.icfx-mirrors-2 { animation: icfxMirrorsStrict 0.58s linear 0.82s both; }
+.icfx-mirrors-3 { animation: icfxMirrorsStrict 0.52s linear 1.40s both; }
+
+.frfx-ball-0 { animation: frfxOrb 0.36s ease-out 0s both; }
+.frfx-ball-1 { animation: frfxProjFly 0.50s cubic-bezier(0.25, 0.65, 0.45, 1) 0.34s both; }
+.frfx-ball-2 { animation: frfxBlast 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.82s both; }
+.frfx-ball-3 { animation: frfxDissipate 0.50s ease-out 1.26s both; }
+
+.frfx-phoenix-0 { animation: frfxOrb 0.36s ease-out 0s both; }
+.frfx-phoenix-1 { animation: frfxProjFly 0.52s cubic-bezier(0.25, 0.65, 0.45, 1) 0.34s both; }
+.frfx-phoenix-2 { animation: frfxBlast 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.84s both; }
+.frfx-phoenix-3 { animation: frfxDissipate 0.50s ease-out 1.28s both; }
+
+.frfx-ash-0 { animation: frfxAshStrict 0.38s linear 0s both; }
+.frfx-ash-1 { animation: frfxAshStrict 0.44s linear 0.38s both; }
+.frfx-ash-2 { animation: frfxAshStrict 0.58s linear 0.82s both; }
+.frfx-ash-3 { animation: frfxAshStrict 0.52s linear 1.40s both; }
+
+.frfx-dragon-0 { animation: wvfxDragonVortex 0.38s ease-out 0s both; }
+.frfx-dragon-1 { animation: frfxProjFly 0.54s cubic-bezier(0.25, 0.65, 0.45, 1) 0.36s both; }
+.frfx-dragon-2 { animation: wvfxDragonBite 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.88s both; }
+.frfx-dragon-3 { animation: frfxDissipate 0.52s ease-out 1.34s both; }
+
+.frfx-annih-0 { animation: frfxAnnihStage 0.36s ease-out 0s both; }
+.frfx-annih-1 { animation: frfxAnnihStage 0.40s ease-out 0.34s both; }
+.frfx-annih-2 { animation: frfxAnnihStage 0.54s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both; }
+.frfx-annih-3 { animation: lvfxCrustFade 0.56s ease-out 1.24s both; }
+
+.erfx-wall-0 { animation: erfxWallRise 0.36s linear 0s both; }
+.erfx-wall-1 { animation: erfxWallRise 0.40s linear 0.36s both; }
+.erfx-wall-2 { animation: erfxWallRise 0.58s linear 0.76s both; }
+.erfx-wall-3 { animation: erfxWallRise 0.52s linear 1.34s both; }
+
+.erfx-hole-0 { animation: erfxHoleStrict 0.36s linear 0s both; }
+.erfx-hole-1 { animation: erfxHoleStrict 0.44s linear 0.36s both; }
+.erfx-hole-2 { animation: erfxHoleStrict 0.48s linear 0.80s both; }
+.erfx-hole-3 { animation: erfxHoleStrict 0.48s linear 1.28s both; }
+
+.erfx-swamp-0 { animation: erfxGroundPop 0.38s linear 0s both; }
+.erfx-swamp-1 { animation: erfxGroundPop 0.44s linear 0.38s both; }
+.erfx-swamp-2 { animation: erfxGroundPop 0.58s linear 0.82s both; }
+.erfx-swamp-3 { animation: erfxGroundPop 0.52s linear 1.40s both; }
+
+.erfx-golem-0 { animation: erfxGroundPop 0.38s ease-out 0s both; }
+.erfx-golem-1 { animation: erfxGolemCharge 0.52s cubic-bezier(0.25, 0.65, 0.45, 1) 0.36s both; }
+.erfx-golem-2 { animation: erfxGolemSmash 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.86s both; }
+.erfx-golem-3 { animation: lvfxCrustFade 0.54s ease-out 1.32s both; }
+
+.erfx-pillars-0 { animation: erfxPillarsRise 0.38s linear 0s both; }
+.erfx-pillars-1 { animation: erfxPillarsRise 0.44s linear 0.38s both; }
+.erfx-pillars-2 { animation: erfxPillarsRise 0.60s linear 0.82s both; }
+.erfx-pillars-3 { animation: erfxPillarsRise 0.54s linear 1.42s both; }
+
+.lvfx-0 { animation: frfxOrb 0.38s ease-out 0s both; }
+.lvfx-1 { animation: frfxProjFly 0.52s cubic-bezier(0.25, 0.65, 0.45, 1) 0.36s both; }
+.lvfx-2 { animation: erfxGroundPop 0.50s cubic-bezier(0.16, 1, 0.3, 1) 0.86s both; }
+.lvfx-3 { animation: lvfxCrustFade 0.56s ease-out 1.34s both; }
+
+.gnfx-kai-0 { animation: gnfxKaiPulse 0.36s linear 0s both; }
+.gnfx-kai-1 { animation: gnfxKaiPulse 0.40s linear 0.36s both; }
+.gnfx-kai-2 { animation: gnfxKaiPulse 0.48s linear 0.76s both; }
+.gnfx-kai-3 { animation: gnfxKaiPulse 0.48s linear 1.24s both; }
+
+.gnfx-kokohi-0 { animation: gnfxKokohiSwirl 0.36s linear 0s both; }
+.gnfx-kokohi-1 { animation: gnfxKokohiSwirl 0.42s linear 0.36s both; }
+.gnfx-kokohi-2 { animation: gnfxKokohiSwirl 0.58s linear 0.78s both; }
+.gnfx-kokohi-3 { animation: gnfxKokohiSwirl 0.52s linear 1.36s both; }
+
+.gnfx-jubaku-0 { animation: gnfxJubakuFrame 0.40s linear 0s both; }
+.gnfx-jubaku-1 { animation: gnfxJubakuFrame 0.46s linear 0.40s both; }
+.gnfx-jubaku-2 { animation: gnfxJubakuFrame 0.62s linear 0.86s both; }
+.gnfx-jubaku-3 { animation: gnfxJubakuFade 0.58s ease-out 1.48s both; }
+
+.gnfx-nirvana-0 { animation: gnfxNirvanaDrift 0.40s linear 0s both; }
+.gnfx-nirvana-1 { animation: gnfxNirvanaDrift 0.46s linear 0.40s both; }
+.gnfx-nirvana-2 { animation: gnfxNirvanaDrift 0.60s linear 0.86s both; }
+.gnfx-nirvana-3 { animation: gnfxNirvanaDrift 0.54s linear 1.46s both; }
+
+.gnfx-dark-0 { animation: gnfxDarkFrame 0.40s linear 0s both; }
+.gnfx-dark-1 { animation: gnfxDarkFrame 0.46s linear 0.40s both; }
+.gnfx-dark-2 { animation: gnfxDarkFrame 0.62s linear 0.86s both; }
+.gnfx-dark-3 { animation: gnfxDarkFrame 0.56s linear 1.48s both; }
+
+.sprite-idle-breathe {
+  transform-origin: bottom center;
+  animation: spriteIdleBreathe 2.4s ease-in-out infinite;
+}
+
+.sprite-walk-hop {
+  transform-origin: bottom center;
+  animation: spriteWalkHop 0.44s ease-in-out infinite;
+}
+
+.sprite-paperdoll-walk {
+  transform-origin: bottom center;
+  animation: spritePaperDollWalk 0.46s ease-in-out infinite;
+}
+
+.sprite-enemy-walk {
+  transform-origin: bottom center;
+  animation: spriteEnemyWalk 0.42s ease-in-out infinite;
+}
+
+.sprite-attack-lunge {
+  transform-origin: bottom center;
+  animation: spriteAttackLunge 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.sprite-cast-aura {
+  transform-origin: bottom center;
+  animation: spriteCastAura 0.65s ease-in-out forwards;
+}
+
+.sprite-hurt-recoil {
+  transform-origin: bottom center;
+  animation: spriteHurtRecoil 0.46s ease-out forwards;
+}
+
+.sprite-turn-ring {
+  animation: turnRingPulse 1.8s ease-in-out infinite;
+}
+
+.sprite-dust {
+  animation: dustPuff 0.5s ease-out infinite;
+}
+
+.animate-arena-shake {
+  animation: arenaImpactShake 0.24s ease-out;
+}
+
+.vfx-shockwave { transform-box: fill-box; transform-origin: center; animation: vfxShockwave 0.54s ease-out forwards; }
+.vfx-fade-rise { transform-box: fill-box; transform-origin: center; animation: vfxFadeRise 0.68s ease-out forwards; }
+.vfx-slash-arc { transform-box: fill-box; transform-origin: center; animation: vfxSlashArc 0.4s ease-out forwards; }
+.vfx-spin { transform-box: fill-box; transform-origin: center; animation: vfxSpin 0.42s linear infinite; }
+.vfx-flash { animation: vfxFlash 0.52s ease-out forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dash-flow,
+  .animate-dmg-pop,
+  .sprite-idle-breathe,
+  .sprite-walk-hop,
+  .sprite-paperdoll-walk,
+  .sprite-enemy-walk,
+  .sprite-attack-lunge,
+  .sprite-cast-aura,
+  .sprite-hurt-recoil,
+  .sprite-turn-ring,
+  .sprite-dust,
+  .animate-arena-shake,
+  .vfx-shockwave,
+  .vfx-fade-rise,
+  .vfx-slash-arc,
+  .vfx-spin,
+  .vfx-flash,
+  .water-vfx-charge,
+  .water-vfx-fly,
+  .water-vfx-splash,
+  .water-vfx-ripple,
+  .wvfx-mist-0,
+  .wvfx-mist-1,
+  .wvfx-mist-2,
+  .wvfx-mist-3,
+  .wvfx-wall-0,
+  .wvfx-wall-1,
+  .wvfx-wall-2,
+  .wvfx-wall-3,
+  .wvfx-prison-0,
+  .wvfx-prison-1,
+  .wvfx-prison-2,
+  .wvfx-prison-3,
+  .wvfx-dragon-0,
+  .wvfx-dragon-1,
+  .wvfx-dragon-2,
+  .wvfx-dragon-3,
+  .wvfx-wave-0,
+  .wvfx-wave-1,
+  .wvfx-wave-2,
+  .wvfx-wave-3,
+  .wvfx-persist-mist,
+  .wvfx-persist-puddle,
+  .wvfx-persist-wall,
+  .wvfx-persist-prison,
+  .wdfx-gust-0,
+  .wdfx-gust-1,
+  .wdfx-gust-2,
+  .wdfx-gust-3,
+  .wdfx-veil-0,
+  .wdfx-veil-1,
+  .wdfx-veil-2,
+  .wdfx-veil-3,
+  .wdfx-blade-0,
+  .wdfx-blade-1,
+  .wdfx-blade-2,
+  .wdfx-blade-3,
+  .wdfx-vortex-0,
+  .wdfx-vortex-1,
+  .wdfx-vortex-2,
+  .wdfx-vortex-3,
+  .wdfx-shuriken-0,
+  .wdfx-shuriken-1,
+  .wdfx-shuriken-2,
+  .wdfx-shuriken-3,
+  .wdfx-persist-veil,
+  .icfx-needles-0,
+  .icfx-needles-1,
+  .icfx-needles-2,
+  .icfx-needles-3,
+  .icfx-mirrors-0,
+  .icfx-mirrors-1,
+  .icfx-mirrors-2,
+  .icfx-mirrors-3,
+  .frfx-ball-0,
+  .frfx-ball-1,
+  .frfx-ball-2,
+  .frfx-ball-3,
+  .frfx-phoenix-0,
+  .frfx-phoenix-1,
+  .frfx-phoenix-2,
+  .frfx-phoenix-3,
+  .frfx-ash-0,
+  .frfx-ash-1,
+  .frfx-ash-2,
+  .frfx-ash-3,
+  .frfx-dragon-0,
+  .frfx-dragon-1,
+  .frfx-dragon-2,
+  .frfx-dragon-3,
+  .frfx-annih-0,
+  .frfx-annih-1,
+  .frfx-annih-2,
+  .frfx-annih-3,
+  .erfx-wall-0,
+  .erfx-wall-1,
+  .erfx-wall-2,
+  .erfx-wall-3,
+  .erfx-hole-0,
+  .erfx-hole-1,
+  .erfx-hole-2,
+  .erfx-hole-3,
+  .erfx-swamp-0,
+  .erfx-swamp-1,
+  .erfx-swamp-2,
+  .erfx-swamp-3,
+  .erfx-golem-0,
+  .erfx-golem-1,
+  .erfx-golem-2,
+  .erfx-golem-3,
+  .erfx-pillars-0,
+  .erfx-pillars-1,
+  .erfx-pillars-2,
+  .erfx-pillars-3,
+  .lvfx-0,
+  .lvfx-1,
+  .lvfx-2,
+  .lvfx-3,
+  .gnfx-kai-0,
+  .gnfx-kai-1,
+  .gnfx-kai-2,
+  .gnfx-kai-3,
+  .gnfx-kokohi-0,
+  .gnfx-kokohi-1,
+  .gnfx-kokohi-2,
+  .gnfx-kokohi-3,
+  .gnfx-jubaku-0,
+  .gnfx-jubaku-1,
+  .gnfx-jubaku-2,
+  .gnfx-jubaku-3,
+  .gnfx-nirvana-0,
+  .gnfx-nirvana-1,
+  .gnfx-nirvana-2,
+  .gnfx-nirvana-3,
+  .gnfx-dark-0,
+  .gnfx-dark-1,
+  .gnfx-dark-2,
+  .gnfx-dark-3,
+  .vfx-end-wall,
+  .vfx-end-pillars,
+  .vfx-end-jubaku,
+  .vfx-end-dark,
+  .vfx-end-prison,
+  .vfx-end-veil,
+  .vfx-end-ash,
+  .vfx-end-nirvana,
+  .vfx-end-mist,
+  .vfx-end-ground,
+  .vfx-end-body,
+  .vfx-persist-breathe,
+  .erfx-persist-wall {
+    animation: none;
+  }
+}
+
+/* Dofus/Wakfu Dual-Layer Z-Sorting: split vertical-wrapping VFX behind (upper/rear) & in front of (lower/front) unit tokens */
+.vfx-dual-back {
+  clip-path: inset(0 0 46% 0);
+  filter: brightness(0.84) saturate(0.92);
+}
+.vfx-dual-front {
+  clip-path: inset(54% 0 0 0);
+}
+
